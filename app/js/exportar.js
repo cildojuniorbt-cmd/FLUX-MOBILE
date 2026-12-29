@@ -56,7 +56,8 @@ export async function make(p,o,job){const [W,H]=pixels(p.asp,o.res),fps=o.fps,to
     let aud=null;if(pcm&&!NATIVO&&typeof AudioEncoder!=='undefined')for(const [m,c] of [['aac','mp4a.40.2'],['opus','opus']]){const k={codec:c,sampleRate:HZ,numberOfChannels:2,bitrate:192000};try{if((await AudioEncoder.isConfigSupported(k)).supported){aud=[m,k];break}}catch(e){}}
     let chain=Promise.resolve();const target=NATIVO?new StreamTarget({chunked:true,chunkSize:2**20,onData:(d,pos)=>{const s=b64(d);chain=chain.then(()=>pedir('grava',{pos,b:s}))}}):new ArrayBufferTarget;
     const mx=new Muxer({target,fastStart:NATIVO?false:'in-memory',firstTimestampBehavior:'offset',video:{codec:kind,width:W,height:H,frameRate:fps},...(aud?{audio:{codec:aud[0],numberOfChannels:2,sampleRate:HZ}}:{})});
-    en=new VideoEncoder({output:(c,m)=>mx.addVideoChunk(c,m),error:e=>fail=e});en.configure(cfg);
+    // the file says which colours it uses; without this each player guesses
+    const REC={primaries:'bt709',transfer:'bt709',matrix:'bt709',fullRange:false};en=new VideoEncoder({output:(c,m)=>{if(m?.decoderConfig&&!m.decoderConfig.colorSpace?.matrix)m={...m,decoderConfig:{...m.decoderConfig,colorSpace:REC}};mx.addVideoChunk(c,m)},error:e=>fail=e});en.configure(cfg);
     // some encoders (the iPhone's) hold several frames before letting the first one out: when the queue stands still, allow a longer one
     let lim=4;const room=async()=>{let q=en.encodeQueueSize,t=performance.now();while(q>lim&&!fail){await wait(2);const n=en.encodeQueueSize;if(n!==q){q=n;t=performance.now()}else if(performance.now()-t>200){lim+=3;return}}};
     const cv=document.createElement('canvas'),out=document.createElement('canvas');cv.width=out.width=W;cv.height=out.height=H;const g=engine(cv),x=out.getContext('2d',{alpha:false}),paint=painter(W,H);if(!g)throw Error('gl');
