@@ -12,6 +12,9 @@ export const mkClip=(tr,start,dur,src,name,o={})=>({id:uid(),tr,start,dur,off:0,
 export const prop=(c,n)=>c.p[n]??base()[n];
 export const gradeOf=c=>({...grade(),...(c.g||{})});
 
+/** The sample interview once ran for 2h15; a phone only needs the stretch where everything happens (100 seconds). */
+function short(p){const a=5000,b=5100;p.clips=p.clips.filter(c=>c.tr!=='A2'&&c.start<b-.1&&c.start+c.dur>a+.1);for(const c of p.clips){const s=Math.max(a,c.start),e=Math.min(b,c.start+c.dur);c.off=(c.off||0)+s-c.start;c.start=s-a;c.dur=e-s}for(let t=0;t<100;t+=28.8)p.clips.push(mkClip('A2',t,Math.min(28.8,100-t),'horizonte','Horizonte.mp3',{p:{vol:-12}}));p.t=clamp((p.t||0)-a,0,99);return p}
+const SAMPLE=new Set(['maria','fabrica','obra','cidade','show','rua','aereo1','aereo2','serra','mar','duna','dlg','mus','txt','mot']);
 function demo(){
   const S=[['maria','Scene 04_Take 02.mov'],['fabrica','Scene 05_Take 01.mov'],['obra','Entrevista_Obra.mov'],['cidade','Cidade_Drone.mov'],['rua','Centro_Historico.mov'],['aereo1','Rodovia_Aerea.mov']];
   const c=[]; const T=8140;
@@ -23,19 +26,19 @@ function demo(){
   c.push(mkClip('M1',5061.5,5,'mot','Motion',{text:'Capacete classe A',sub:'Proteção certificada',st:6,p:{x:-34,y:-26}}));c.push(mkClip('M1',5070,6,'mot','Motion',{text:'Inscreva-se',sub:'NWD Obras',st:0,p:{x:0,y:32}}));
   for(let t=0;t<T;t+=60)if(t!==5040)c.push(mkClip('A1',t,Math.min(59.5,T-t),'dlg','Dialogue_Wide.wav')); c.push(mkClip('A1',5040,20.4,'dlg','Dialogue_CloseUp.wav')); c.push(mkClip('A1',5061,38.5,'dlg','Dialogue_Wide.wav'));
   for(let t=0;t<T;t+=420)c.push(mkClip('A2',t,Math.min(419,T-t),'mus','Score_Orchestral.wav',{p:{vol:-12}}));
-  return {id:'maria',name:'Entrevista Maria Silva',when:'Ontem',cover:'obra',asp:'16:9',t:5052+8/24,clips:c,hdr:1,selId:hero.id};
+  return short({id:'maria',name:'Entrevista Maria Silva',when:'Ontem',cover:'obra',asp:'16:9',t:5052+8/24,clips:c,selId:hero.id});
 }
 function small(id,name,when,cover,asp,list){let t=0;const c=[];for(const [s,d,tr] of list){c.push(mkClip('V1',t,d,s,s[0].toUpperCase()+s.slice(1)+'_01.mov',tr?{t:{type:tr,dur:.8}}:{}));t+=d} c.push(mkClip('T1',.6,4,'txt','Título',{text:name,sub:'',st:{doc:3,clipe:9,curta:4}[id]??2,col:'#FFFFFF',p:{x:id==='doc'?-44:0,y:id==='doc'?20:0},...(id==='clipe'?{text:'ao vivo',sub:'oficial'}:{})}));const [m,n]={doc:['horizonte','Horizonte'],clipe:['baile','Baile'],curta:['memoria','Memória']}[id];c.push(mkClip('A2',0,t,m,n+'.mp3',{p:{fout:1}}));return {id,name,when,cover,asp,t:1.5,clips:c,hdr:1}}
 export const seed=()=>[...(NATIVO?[]:[demo()]),small('doc','Documentário Obra','12/12/2026','cidade','16:9',[['cidade',7],['obra',6,1],['fabrica',7,3],['aereo1',6,4]]),small('clipe','Videoclipe Oficial','08/12/2026','show','9:16',[['show',5],['serra',5,2],['show',4,7],['mar',6,8]]),small('curta','Curta Metragem','04/12/2026','rua','16:9',[['rua',8],['duna',7,1],['mar',6,6]])];
 
 const KEY='nwd-flux-mobile-2';
 const defaults={theme:'dark',accent:'gold',proxy:true,proxyRes:'540p',cache:0,res:'1080p',haptic:true,guides:true,snap:true};
-export const S={doc:'termos',route:'home',tab:'edit',tool:null,side:'in',lc:'Todos',seg:'wheels',ch:'l',lib:'mod',play:false,loop:false,z:26,projects:[],pid:null,sel:null,t:0,exports:[],job:null,settings:{...defaults},mute:{},hide:{},lockd:{},solo:{},mix:{V1:0,A1:0,A2:0,M:0},q:'',ex:{res:'1080p',fps:30,fmt:'MP4 H.264',q:'Máxima'},undo:[],redo:[],seen:true,au:null,draft:null,ac:'Todos',models:[]};
+export const S={doc:'termos',route:'home',tab:'edit',tool:null,side:'in',lc:'Todos',seg:'wheels',ch:'l',lib:'mod',play:false,loop:false,z:26,projects:[],pid:null,sel:null,t:0,exports:[],job:null,settings:{...defaults},mute:{},hide:{},lockd:{},solo:{},mix:{V1:0,A1:0,A2:0,M:0},q:'',ex:{res:'1080p',fps:30,fmt:NATIVO?'MP4 HEVC':'MP4 H.264',q:'Alta'},undo:[],redo:[],seen:true,au:null,draft:null,ac:'Todos',models:[]};
 // projects saved by the first test version: same clips, new libraries
 function old(){const d=JSON.parse(localStorage.getItem('nwd-flux-mobile-1')||'null');if(!d?.projects)return null;const L=[0,1,2,10,6,13,16,15,14,23,25,33,34],X=[0,1,6,7,3,9,10,11,8,7],Y=[0,1,7,2,4,5,11,14,9],Z=[0,2,3,1];for(const p of d.projects)for(const c of p.clips){if(c.p.lut)c.p.lut=L[c.p.lut]||0;if(c.p.fx)c.p.fx=X[c.p.fx]||0;for(const k of ['t','tO'])if(c[k])c[k].type=Y[c[k].type]||1;if(c.tr==='T1'){const [a,b]=String(c.text).split(' — ');c.st=Z[c.st]??2;c.text=a;c.sub=b||'';delete c.p.fin;delete c.p.fout}}return d}
 // each account keeps its own projects on the device
 const box=w=>KEY+(w?':'+w:'');let W='';
-export function load(w){W=w;S.projects=[];S.exports=[];S.models=[];S.pid=null;try{let d=JSON.parse(localStorage.getItem(box(w)));if(!d){d=JSON.parse(localStorage.getItem(KEY))||old();if(w&&d){localStorage.setItem(box(w),JSON.stringify(d));localStorage.removeItem(KEY);localStorage.removeItem('nwd-flux-mobile-1')}}if(d?.projects?.length){S.projects=d.projects;S.exports=d.exports||[];S.models=d.models||[];S.settings={...defaults,...d.settings};if(!['4K','1080p','720p'].includes(S.settings.res))S.settings.res=/^4K/.test(S.settings.res)?'4K':'1080p'}}catch(e){}if(!S.projects.length)S.projects=seed()}
+export function load(w){W=w;S.projects=[];S.exports=[];S.models=[];S.pid=null;try{let d=JSON.parse(localStorage.getItem(box(w)));if(!d){d=JSON.parse(localStorage.getItem(KEY))||old();if(w&&d){localStorage.setItem(box(w),JSON.stringify(d));localStorage.removeItem(KEY);localStorage.removeItem('nwd-flux-mobile-1')}}if(d?.projects?.length){S.projects=d.projects.map(p=>p.id==='maria'&&p.clips.some(c=>c.start>7000)&&p.clips.every(c=>SAMPLE.has(c.src))?short(p):p);S.exports=d.exports||[];S.models=d.models||[];S.settings={...defaults,...d.settings};if(!['4K','1080p','720p'].includes(S.settings.res))S.settings.res=/^4K/.test(S.settings.res)?'4K':'1080p'}}catch(e){}if(!S.projects.length)S.projects=seed()}
 /** Whether any account of this device still has a project or model with this media. */
 export const uses=id=>{try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(KEY)&&localStorage.getItem(k).includes(id))return true}}catch(e){return true}return false};
 export const drop=()=>{try{for(const k of [box(W),KEY,'nwd-flux-mobile-1'])localStorage.removeItem(k)}catch(e){}};
