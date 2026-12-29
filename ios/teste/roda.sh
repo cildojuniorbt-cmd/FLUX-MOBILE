@@ -11,3 +11,4 @@ F=""; for i in $(seq 1 300); do sleep 2; N=$(cat "$C/notas.txt" 2>/dev/null || t
   for k in porta foto-editor foto-exportar exportou; do if echo "$N" | grep -q "^$k" && [[ "$F" != *"$k"* ]]; then F="$F $k"; xcrun simctl io "$U" screenshot "$OUT/$k.png" >/dev/null 2>&1; fi; done
   echo "$N" | grep -q '^FIM' && break; done
 cat "$C/notas.txt" | tee "$OUT/notas.txt"; cp "$C/saida.mp4" "$OUT/" 2>/dev/null || true; xcrun simctl shutdown "$U"
+grep -qE "^(QUEBROU|ERRO|REJEITOU|exportou.*FALHOU)" "$OUT/notas.txt" && exit 1; grep -q "^exportou" "$OUT/notas.txt"

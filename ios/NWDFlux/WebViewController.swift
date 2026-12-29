@@ -28,8 +28,9 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
         """, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         #if DEBUG
         // teste automático no simulador: o roteiro é colocado na pasta Documentos de fora do app
-        if let t = try? String(contentsOf: LocalFiles.documentos.appendingPathComponent("teste.js"), encoding: .utf8) {
-            ucc.addUserScript(WKUserScript(source: t, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        if FileManager.default.fileExists(atPath: LocalFiles.documentos.appendingPathComponent("teste.js").path) {
+            ucc.addUserScript(WKUserScript(source: "const t=document.createElement('script');t.type='module';t.src='/_teste/teste.js';document.head.append(t)",
+                                           injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         }
         #endif
 
