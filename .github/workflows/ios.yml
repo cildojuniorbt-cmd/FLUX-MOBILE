@@ -16,7 +16,7 @@ on:
       - '.github/workflows/ios.yml'
 
 permissions:
-  contents: read
+  contents: write # só para guardar o resultado do teste no ramo teste-resultado
 
 concurrency:
   group: flux-mobile-ios-${{ github.ref }}
@@ -71,12 +71,14 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/sim.log" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/sim.log"; exit 1; }
           bash teste/roda.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/NWDFlux.app" "$RUNNER_TEMP/teste"
 
-      - uses: actions/upload-artifact@v5
+      - name: Guardar o resultado do teste (ramo teste-resultado)
         if: always() && contains(github.event.head_commit.message, '[teste]')
-        with:
-          name: teste
-          path: ${{ runner.temp }}/teste
-          retention-days: 3
+        working-directory: ${{ runner.temp }}
+        run: |
+          [ -d teste ] || exit 0
+          cd teste && git init -q -b teste-resultado && git add -A
+          git -c user.name=teste -c user.email=noreply@github.com commit -qm "Resultado de $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" teste-resultado
 
       - name: Assinar e enviar ao App Store Connect
         if: contains(github.event.head_commit.message, '[testflight]')
