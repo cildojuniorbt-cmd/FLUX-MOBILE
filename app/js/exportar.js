@@ -7,8 +7,11 @@ export const has=()=>typeof VideoEncoder!=='undefined';
 /** Pixels of the video for a proportion ("16:9") and a resolution, named by the smaller side. */
 export function pixels(asp,res){const [a,b]=asp.split(':').map(Number),s={'4K':2160,'1080p':1080,'720p':720}[res]||1080,e=x=>Math.round(x/2)*2;return a>=b?[e(s*a/b),s]:[s,e(s*b/a)]}
 export const bitrate=(asp,res,fps,fmt,q)=>{const [w,h]=pixels(asp,res);return Math.round(w*h*fps**.75*(fps>=50?1.15:1)*.62*{'Máxima':1,'Alta':.7,'Padrão':.45}[q]*(fmt.includes('HEVC')?.62:1)/1e4)*1e4};
+const good=new Map;
+/** Does this encoder really work here? Some say they are supported, take the frames and never give anything back. */
+async function alive(cfg){const k=[cfg.codec,cfg.width,cfg.height].join();if(good.has(k))return good.get(k);let n=0,bad=false,e=null;try{const c=document.createElement('canvas');c.width=cfg.width;c.height=cfg.height;const x=c.getContext('2d',{alpha:false});e=new VideoEncoder({output:()=>n++,error:()=>bad=true});e.configure(cfg);for(let i=0;i<8;i++){x.fillStyle=`rgb(${i*30},90,140)`;x.fillRect(0,0,c.width,c.height);const f=new VideoFrame(c,{timestamp:Math.round(i*1e6/cfg.framerate)});e.encode(f,{keyFrame:!i});f.close()}let done=false;e.flush().then(()=>done=true,()=>bad=true);for(const t=performance.now();!done&&!bad&&performance.now()-t<(n?6000:3500);)await wait(10);bad||=!done||!n}catch(z){bad=true}try{e?.close()}catch(z){}good.set(k,!bad);return !bad}
 async function codec(w,h,fps,br,fmt){const px=w*h,H=px>2.1e6*1.1?[153,'33']:fps>31?[123,'2a']:[120,'28'],hv=[['hevc',`hvc1.1.6.L${H[0]}.B0`],['hevc',`hev1.1.6.L${H[0]}.B0`]],av=[['avc','avc1.6400'+H[1]],['avc','avc1.4d00'+H[1]],['avc','avc1.4200'+H[1]]],o=[['vp9',px>2.3e6?'vp09.00.51.08':'vp09.00.41.08'],['av1','av01.0.12M.08']];
-  for(const [m,c] of [...(fmt.includes('HEVC')?[...hv,...av]:av),...(NATIVO?[]:o)]){const cfg={codec:c,width:w,height:h,bitrate:br,framerate:fps,latencyMode:'quality',...(m==='avc'?{avc:{format:'avc'}}:m==='hevc'?{hevc:{format:'hevc'}}:{})};try{if((await VideoEncoder.isConfigSupported(cfg)).supported)return [m,cfg]}catch(e){}}throw Error('codec')}
+  for(const [m,c] of [...(fmt.includes('HEVC')?[...hv,...av]:[...av,...(NATIVO?hv:[])]),...(NATIVO?[]:o)]){const cfg={codec:c,width:w,height:h,bitrate:br,framerate:fps,latencyMode:'quality',...(m==='avc'?{avc:{format:'avc'}}:m==='hevc'?{hevc:{format:'hevc'}}:{})};try{if((await VideoEncoder.isConfigSupported(cfg)).supported&&await alive(cfg))return [m,cfg]}catch(e){}}throw Error('codec')}
 
 /* ---------- titles: the same markup of the monitor, painted by the browser itself into a picture ---------- */
 const FACE=[['Archivo','archivo',' font-weight:100 900;font-stretch:62% 125%;'],['Inter','inter',' font-weight:100 900;'],['Instrument Serif','serif',' font-weight:400;font-style:normal;'],['Instrument Serif','serif-i',' font-weight:400;font-style:italic;'],['JetBrains Mono','mono',' font-weight:100 800;']],fz={};
@@ -66,7 +69,7 @@ export async function make(p,o,job){const [W,H]=pixels(p.asp,o.res),fps=o.fps,to
       const im=await paint(L);cr('titulo');g.clips(A.sort((a,b)=>a.start-b.start),t);x.drawImage(cv,0,0);if(im)x.drawImage(im,0,0,W,H);
       cr('imagem');const fr=new VideoFrame(out,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});en.encode(fr,{keyFrame:i%(fps*2)===0});fr.close();await room();cr('codifica');await chain;cr('grava');
       if(performance.now()-t0>120){t0=performance.now();job.step((i+1)/F*.97);await wait(0)}}
-    T.etapa='fechar video';await en.flush();if(fail)throw fail;
+    T.etapa='fechar video';await Promise.race([en.flush(),wait(30000).then(()=>{throw Error('gravador')})]);if(fail)throw fail;
     if(aud){ae=new AudioEncoder({output:(c,m)=>mx.addAudioChunk(c,m),error:e=>fail=e});ae.configure(aud[1]);for(let i=0;i<pcm.length/2;i+=HZ/10){chk();const n=Math.min(HZ/10,pcm.length/2-i);const d=new AudioData({format:'s16',sampleRate:HZ,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(i/HZ*1e6),data:pcm.slice(i*2,(i+n)*2)});ae.encode(d);d.close();while(ae.encodeQueueSize>20)await wait(2)}await ae.flush();if(fail)throw fail}
     T.etapa='gravar video';mx.finalize();await chain;const info={w:W,h:H,kind,som:!!pcm&&(NATIVO||!!aud),miss:a?.miss||[]};
     if(!NATIVO){okEnd=true;job.step(1);return {...info,blob:new Blob([target.buffer],{type:'video/mp4'})}}
