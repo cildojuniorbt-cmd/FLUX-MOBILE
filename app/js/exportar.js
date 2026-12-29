@@ -66,10 +66,10 @@ export async function make(p,o,job){const [W,H]=pixels(p.asp,o.res),fps=o.fps,to
       const im=await paint(L);cr('titulo');g.clips(A.sort((a,b)=>a.start-b.start),t);x.drawImage(cv,0,0);if(im)x.drawImage(im,0,0,W,H);
       cr('imagem');const fr=new VideoFrame(out,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});en.encode(fr,{keyFrame:i%(fps*2)===0});fr.close();await room();cr('codifica');await chain;cr('grava');
       if(performance.now()-t0>120){t0=performance.now();job.step((i+1)/F*.97);await wait(0)}}
-    await en.flush();if(fail)throw fail;
+    T.etapa='fechar video';await en.flush();if(fail)throw fail;
     if(aud){ae=new AudioEncoder({output:(c,m)=>mx.addAudioChunk(c,m),error:e=>fail=e});ae.configure(aud[1]);for(let i=0;i<pcm.length/2;i+=HZ/10){chk();const n=Math.min(HZ/10,pcm.length/2-i);const d=new AudioData({format:'s16',sampleRate:HZ,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(i/HZ*1e6),data:pcm.slice(i*2,(i+n)*2)});ae.encode(d);d.close();while(ae.encodeQueueSize>20)await wait(2)}await ae.flush();if(fail)throw fail}
-    mx.finalize();await chain;const info={w:W,h:H,kind,som:!!pcm&&(NATIVO||!!aud),miss:a?.miss||[]};
+    T.etapa='gravar video';mx.finalize();await chain;const info={w:W,h:H,kind,som:!!pcm&&(NATIVO||!!aud),miss:a?.miss||[]};
     if(!NATIVO){okEnd=true;job.step(1);return {...info,blob:new Blob([target.buffer],{type:'video/mp4'})}}
-    if(pcm){const u=new Uint8Array(pcm.buffer),Z=2**20;for(let i=0;i<u.length;i+=Z){chk();await pedir('som',{b:b64(u.subarray(i,i+Z))})}}
-    const r=await pedir('fim',{nome:p.name});okEnd=true;job.step(1);return {...info,...r}
+    T.etapa='som';if(pcm){const u=new Uint8Array(pcm.buffer),Z=2**20;for(let i=0;i<u.length;i+=Z){chk();await pedir('som',{b:b64(u.subarray(i,i+Z))})}}
+    T.etapa='juntar';job.step(.99);const r=await pedir('fim',{nome:p.name});okEnd=true;job.step(1);return {...info,...r}
   }finally{for(const e of [en,ae])try{if(e&&e.state!=='closed')e.close()}catch(e){}for(const k of keys)delete M[k];if(NATIVO&&!okEnd)await pedir('desiste').catch(()=>{})}}

@@ -75,19 +75,30 @@ final class Gravador {
                     .joined().trimmingCharacters(in: .whitespaces)
                 let saida = pasta.appendingPathComponent((limpo.isEmpty ? "FLUX" : String(limpo.prefix(60))) + ".mp4")
                 try? FileManager.default.removeItem(at: saida)
+                anota("juntar, som \(bytesSom), video \((try? FileManager.default.attributesOfItem(atPath: video.path)[.size] as? Int) ?? -1)")
                 try await junta(saida, temSom: temSom)
                 try? FileManager.default.removeItem(at: video)
                 try? FileManager.default.removeItem(at: wav)
                 let bytes = (try? FileManager.default.attributesOfItem(atPath: saida.path)[.size] as? Int) ?? 0
+                anota("juntou \(bytes)")
                 let fotos = await salva(saida)
+                anota("fotos \(fotos)")
                 await MainActor.run { self.pronto = saida }
                 #if DEBUG
                 try? FileManager.default.removeItem(at: LocalFiles.documentos.appendingPathComponent("saida.mp4"))
                 try? FileManager.default.copyItem(at: saida, to: LocalFiles.documentos.appendingPathComponent("saida.mp4"))
                 #endif
                 r(.success(["fotos": fotos, "bytes": bytes]))
-            } catch { r(.failure(error)) }
+            } catch { anota("falhou \(error)"); r(.failure(error)) }
         }
+    }
+
+    /// Anotação do teste automático; na versão de verdade não faz nada.
+    private func anota(_ t: String) {
+        #if DEBUG
+        let f = LocalFiles.documentos.appendingPathComponent("notas.txt")
+        if let h = try? FileHandle(forWritingTo: f) { h.seekToEndOfFile(); h.write(Data(("nativo " + t + "\n").utf8)); try? h.close() }
+        #endif
     }
 
     private func fecha() {
@@ -135,6 +146,7 @@ final class Gravador {
         for (l, _, _) in pares { guard l.startReading() else { throw l.error ?? Falha(errorDescription: "leitura") } }
         guard w.startWriting() else { throw w.error ?? Falha(errorDescription: "gravação") }
         w.startSession(atSourceTime: .zero)
+        anota("lendo \(pares.count)")
         await withTaskGroup(of: Void.self) { g in
             for (n, (_, o, i)) in pares.enumerated() {
                 g.addTask {
@@ -153,11 +165,13 @@ final class Gravador {
             }
         }
         for (l, _, _) in pares where l.status == .failed { w.cancelWriting(); throw l.error ?? Falha(errorDescription: "leitura") }
+        anota("copiou")
         await w.finishWriting()
         guard w.status == .completed else { throw w.error ?? Falha(errorDescription: "gravação") }
     }
 
     private func salva(_ u: URL) async -> Bool {
+        anota("permissao \(PHPhotoLibrary.authorizationStatus(for: .addOnly).rawValue)")
         let p = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
         guard p == .authorized || p == .limited else { return false }
         do {
