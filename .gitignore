@@ -1,0 +1,4 @@
+ios/NWDFlux/www/
+ios/NWDFlux/Info.plist
+ios/*.xcodeproj/
+.DS_Store

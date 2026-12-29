@@ -1,0 +1,63 @@
+# NWD FLUX MOBILE para iPhone e iPad. O projeto do Xcode é gerado pelo XcodeGen
+# no Mac do GitHub (.github/workflows/ios.yml). O editor fica em
+# app e é copiado para NWDFlux/www antes de gerar o projeto.
+name: NWDFlux
+options:
+  bundleIdPrefix: com.nexusworksdigital
+  deploymentTarget:
+    iOS: "16.4"
+  developmentLanguage: pt-BR
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  NWDFlux:
+    type: application
+    platform: iOS
+    sources:
+      - path: NWDFlux
+        excludes: [www]
+      - path: NWDFlux/www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nexusworksdigital.flux
+        PRODUCT_NAME: NWDFlux
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: NWDFlux/Info.plist
+    info:
+      path: NWDFlux/Info.plist
+      properties:
+        CFBundleDisplayName: NWD FLUX
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: pt-BR
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryAddUsageDescription: O FLUX salva em Fotos os vídeos que você exporta.
+        NSCameraUsageDescription: O FLUX usa a câmera só quando você escolhe gravar um vídeo ou tirar uma foto para colocar no projeto.
+        NSMicrophoneUsageDescription: O FLUX usa o microfone só para gravar o som dos vídeos que você filma dentro do projeto.
+        UILaunchScreen:
+          UIColorName: Fundo
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+schemes:
+  NWDFlux:
+    build:
+      targets:
+        NWDFlux: all

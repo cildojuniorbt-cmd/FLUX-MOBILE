@@ -1,0 +1,133 @@
+name: FLUX MOBILE – iPhone e iPad
+
+# Gera o NWD FLUX MOBILE num Mac do GitHub: o editor (app) dentro de um
+# app nativo (ios), que grava o vídeo e salva em Fotos.
+# - Sempre: compila sem assinatura.
+# - Mensagem do commit com [teste]: abre no simulador, exporta um vídeo de
+#   verdade e guarda o resultado.
+# - Mensagem do commit com [testflight] e os segredos da Apple (ASC_KEY_ID,
+#   ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID): assina e envia ao TestFlight.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flux-mobile-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Xcode 26 (exigido pela App Store)
+        working-directory: .
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Preparar projeto
+        run: |
+          brew install xcodegen >/dev/null
+          rm -rf NWDFlux/www && mkdir -p NWDFlux/www
+          cp -R ../app/. NWDFlux/www/
+          ls NWDFlux/www
+          BUILD=${{ github.run_number }}
+          echo "BUILD=$BUILD" >> $GITHUB_ENV
+          sed -i '' "s/CURRENT_PROJECT_VERSION: \"1\"/CURRENT_PROJECT_VERSION: \"$BUILD\"/" project.yml
+          xcodegen generate
+          xcodebuild -version
+
+      - name: Compilar (sem assinatura)
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! xcodebuild -project NWDFlux.xcodeproj -scheme NWDFlux -configuration Release \
+              -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" 2>&1; then
+            tail -40 "$RUNNER_TEMP/build.log"
+            msg=$(grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -30 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao compilar para iOS::${msg}"
+            exit 1
+          fi
+          tail -3 "$RUNNER_TEMP/build.log"
+
+      - name: Testar no simulador
+        if: contains(github.event.head_commit.message, '[teste]')
+        run: |
+          xcodebuild -project NWDFlux.xcodeproj -scheme NWDFlux -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/sim.log" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/sim.log"; exit 1; }
+          bash teste/roda.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/NWDFlux.app" "$RUNNER_TEMP/teste"
+
+      - uses: actions/upload-artifact@v4
+        if: always() && contains(github.event.head_commit.message, '[teste]')
+        with:
+          name: teste
+          path: ${{ runner.temp }}/teste
+          retention-days: 3
+
+      - name: Assinar e enviar ao App Store Connect
+        if: contains(github.event.head_commit.message, '[testflight]')
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_KEY_P8" ] || [ -z "$APPLE_TEAM_ID" ]; then
+            echo "::warning title=Sem os segredos da Apple::Cadastre ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 e APPLE_TEAM_ID para enviar à App Store."
+            exit 0
+          fi
+          KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          # remonta o .p8 (tolera quebras de linha do Windows, espaços e
+          # colagem sem as linhas BEGIN/END)
+          B64=$(printf '%s' "$ASC_KEY_P8" | tr -d '\r' | sed -e '/-----/d' | tr -d ' \n\t')
+          { echo '-----BEGIN PRIVATE KEY-----'; printf '%s' "$B64" | fold -w 64; echo; echo '-----END PRIVATE KEY-----'; } > "$KEY"
+          if ! openssl pkey -in "$KEY" -noout 2>/dev/null; then
+            echo "::error title=Chave .p8 inválida::O segredo ASC_KEY_P8 não é uma chave válida (tamanho do conteúdo: ${#B64} caracteres; o normal é ~200). Cole de novo o conteúdo inteiro do arquivo AuthKey_*.p8."
+            exit 1
+          fi
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          if ! xcodebuild -project NWDFlux.xcodeproj -scheme NWDFlux -configuration Release \
+              -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/NWDFlux.xcarchive" \
+              DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+              "${AUTH[@]}" archive > "$RUNNER_TEMP/archive.log" 2>&1; then
+            tail -40 "$RUNNER_TEMP/archive.log"
+            msg=$(grep -E "error:" "$RUNNER_TEMP/archive.log" | sort -u | head -30 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao assinar (archive)::${msg}"
+            exit 1
+          fi
+          cat > "$RUNNER_TEMP/export.plist" <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PL
+          if ! xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/NWDFlux.xcarchive" \
+              -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" \
+              "${AUTH[@]}" 2>&1 | tee "$RUNNER_TEMP/export.log"; then
+            msg=$(grep -iE "error" "$RUNNER_TEMP/export.log" | sort -u | head -30 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao enviar ao App Store Connect::${msg}"
+            exit 1
+          fi
+          echo "::notice title=Enviado::Build $BUILD enviada ao App Store Connect (aparece no TestFlight em alguns minutos)."
