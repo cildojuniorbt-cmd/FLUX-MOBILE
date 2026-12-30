@@ -5,4 +5,5 @@
 - `ios/teste/`: teste automático no simulador (monta um projeto, exporta e confere).
 
 O envio ao TestFlight acontece quando a mensagem do commit tem `[testflight]`.
+Versao 0.1.0: primeira para testadores.
 Produto no NWD Cérebro: `nexus-flux`. Esta primeira versão de teste abre sem conta e sem conferir licença.
