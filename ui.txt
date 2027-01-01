@@ -1,0 +1,2 @@
+Test Case '-[TesteUI.Galeria testA]' passed (126.251 seconds).
+Test Case '-[TesteUI.Galeria testB]' passed (162.966 seconds).

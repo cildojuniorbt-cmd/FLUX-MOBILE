@@ -1,0 +1,165 @@
+Attributes: Application, 0x10185c730, pid: 10041, label: 'NWD FLUX'
+Element subtree:
+ →Application, 0x10185c730, pid: 10041, label: 'NWD FLUX'
+    Window (Main), 0x101cc6210, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101cc9a90, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101b3e670, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x101b4f2c0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          WebView, 0x101b50d60, {{0.0, 0.0}, {402.0, 874.0}}
+            WebView, 0x101b50940, {{0.0, 0.0}, {402.0, 874.0}}
+              WebView, 0x101b50520, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x101b50100, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x101b4fce0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x101b3ff80, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x101b4cd00, {{0.0, 0.0}, {402.0, 874.0}}, label: 'NWD FLUX MOBILE', Focused
+                        Other, 0x101b4d960, {{0.0, 0.0}, {402.0, 781.0}}, label: 'main', Focused
+                          Other, 0x101b4c0a0, {{0.0, 0.0}, {402.0, 123.0}}, label: 'section header', Focused
+                            Button, 0x101b4c8e0, {{12.0, 68.0}, {151.0, 48.0}}, label: 'NWD FLUX MOBILE, início', Focused
+                            Button, 0x101b4c4c0, {{312.0, 68.0}, {38.0, 48.0}}, label: 'Configurações', Focused
+                            Button, 0x101b4b860, {{352.0, 68.0}, {38.0, 48.0}}, label: 'Notificações', Focused
+                          Button, 0x101b4d120, {{16.0, 143.0}, {370.0, 58.0}}, label: 'Novo projeto', Focused
+                          Button, 0x101b4bc80, {{16.0, 213.0}, {370.0, 58.0}}, label: 'FLUX Beat', Focused
+                          Button, 0x101b51180, {{16.0, 283.0}, {370.0, 58.0}}, label: 'Abrir projeto', Focused
+                          Other, 0x101b512a0, {{16.0, 367.0}, {370.0, 23.0}}, label: 'Projetos recentes', value: 1, Focused
+                            StaticText, 0x101b513c0, {{16.0, 367.0}, {145.0, 22.0}}, label: 'Projetos recentes', value: Projetos recentes, Focused
+                          Other, 0x101b514e0, {{16.0, 402.0}, {370.0, 94.0}}, label: 'Documentário Obra, article', Focused
+                            Button, 0x101b51600, {{28.0, 414.0}, {284.0, 70.0}}, label: 'Documentário Obra 12/12/2026, 16:9 00:00:26:00', Focused
+                            Button, 0x101b51720, {{326.0, 425.0}, {48.0, 48.0}}, label: 'Opções de Documentário Obra', Focused
+                          Other, 0x101b51840, {{16.0, 508.0}, {370.0, 94.0}}, label: 'Videoclipe Oficial, article', Focused
+                            Button, 0x101b51960, {{28.0, 520.0}, {284.0, 70.0}}, label: 'Videoclipe Oficial 08/12/2026, 9:16 00:00:20:00', Focused
+                            Button, 0x101b51a80, {{326.0, 531.0}, {48.0, 48.0}}, label: 'Opções de Videoclipe Oficial', Focused
+                          Other, 0x101b51ba0, {{16.0, 614.0}, {370.0, 94.0}}, label: 'Curta Metragem, article', Focused
+                            Button, 0x101b51cc0, {{28.0, 626.0}, {284.0, 70.0}}, label: 'Curta Metragem 04/12/2026, 16:9 00:00:21:00', Focused
+                            Button, 0x101cc9690, {{326.0, 637.0}, {48.0, 48.0}}, label: 'Opções de Curta Metragem', Focused
+                        Other, 0x101cc5b70, {{0.0, 781.0}, {402.0, 93.0}}, label: 'navigation', Focused
+                          Button, 0x101cc65b0, {{0.0, 782.0}, {101.0, 58.0}}, label: 'Início', Focused
+                          Button, 0x101ccb770, {{100.0, 782.0}, {102.0, 58.0}}, label: 'Projetos', Focused
+                          Button, 0x101ccc1d0, {{201.0, 782.0}, {101.0, 58.0}}, label: 'Modelos', Focused
+                          Button, 0x101ccbdb0, {{301.0, 782.0}, {102.0, 58.0}}, label: 'Exportações', Focused
+              Other, 0x101cc5f90, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barra de rolagem vertical, 1 página', value: 0%
+                Other, 0x101cc60b0, {{396.0, 808.0}, {3.0, 7.0}}
+              Other, 0x101cceff0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de rolagem horizontal, 1 página', value: 0%
+                Other, 0x101ccf110, {{336.0, 868.0}, {7.0, 3.0}}
+              Other, 0x101cccf30, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barra de rolagem vertical, 1 página', value: 0%
+                Other, 0x101ccd050, {{396.0, 808.0}, {3.0, 7.0}}
+              Other, 0x101ccebd0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de rolagem horizontal, 1 página', value: 0%
+                Other, 0x101ccecf0, {{336.0, 868.0}, {7.0, 3.0}}
+      Other, 0x101cccb10, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101cccc30, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x101cc9eb0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x101cc9fd0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x101cca0f0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x101ccab10, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x101ccac30, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x101ccad50, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x101b51de0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x101ccae70, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x101b51f00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x101b52020, {{0.0, 72.0}, {402.0, 802.0}}
+                            Image, 0x101852cf0, {{-150.0, -78.0}, {702.0, 1102.0}}
+                            Other, 0x101853080, {{0.0, 72.0}, {402.0, 802.0}}
+                              Other, 0x101854f50, {{0.0, 72.0}, {402.0, 802.0}}
+                                Other, 0x1018552b0, {{0.0, 72.0}, {402.0, 802.0}}
+                                  Other, 0x101854c00, {{0.0, 72.0}, {402.0, 802.0}}
+                                    Other, 0x1018548a0, {{0.0, 72.0}, {402.0, 802.0}}
+                                      Other, 0x101855630, {{0.0, 72.0}, {402.0, 802.0}}
+                                        Other, 0x1018559b0, {{0.0, 72.0}, {402.0, 802.0}}
+                                          Other, 0x101855d20, {{0.0, 72.0}, {402.0, 802.0}}
+                                            Other, 0x101856090, {{0.0, 72.0}, {402.0, 802.0}}
+                                              NavigationBar, 0x101853400, {{0.0, 88.0}, {402.0, 62.0}}, identifier: 'Photos'
+                                                Button, 0x101853750, {{20.0, 92.0}, {36.0, 36.0}}, identifier: 'Cancel', label: 'Cancel'
+                                                SegmentedControl, 0x101853af0, {{106.0, 86.0}, {190.0, 48.0}}, label: 'Photos'
+                                                  Button, 0x101853e70, {{106.0, 86.0}, {95.0, 48.0}}, label: 'Photos', Selected
+                                                  Button, 0x1018541c0, {{201.0, 86.0}, {95.0, 48.0}}, label: 'Collections'
+                                                Button, 0x1018563f0, {{346.0, 92.0}, {36.0, 36.0}}, label: 'Done', Disabled
+                                              Other, 0x101856750, {{0.0, 72.0}, {402.0, 802.0}}
+                                                Other, 0x101856ab0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                  Other, 0x101ccaf90, {{0.0, 72.0}, {402.0, 802.0}}
+                                                    Other, 0x101ccb0b0, {{0.0, 72.0}, {402.0, 802.0}}, label: 'Photos'
+                                                      Other, 0x101ccb1d0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                        ScrollView, 0x101ccc5f0, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'photosView_content_scroll_view'
+                                                          Other, 0x101ccc710, {{0.0, 150.0}, {402.0, 564.3}}, identifier: 'photos_layout'
+                                                            Other, 0x101ccc830, {{0.0, 72.0}, {402.0, 802.0}}
+                                                            Other, 0x101c56020, {{0.0, 72.0}, {402.0, 802.0}}
+                                                            Other, 0x101c56140, {{0.0, 72.0}, {402.0, 802.0}}
+                                                            Other, 0x101c56260, {{0.0, 150.0}, {402.0, 162.0}}, identifier: 'PXGSingleViewLayout-Group'
+                                                              Other, 0x101c56380, {{0.0, 150.0}, {402.0, 162.0}}, identifier: 'PXGSingleViewContainerView_AX'
+                                                                Other, 0x101c564a0, {{20.0, 150.0}, {362.0, 150.0}}
+                                                                  Image, 0x101c565c0, {{32.0, 160.0}, {38.0, 38.0}}, identifier: 'PickerOnboardingHeaderViewIcon'
+                                                                  StaticText, 0x101c566e0, {{82.0, 162.0}, {268.0, 20.3}}, label: 'Private Access to Photos'
+                                                                  StaticText, 0x101c56800, {{82.0, 188.3}, {268.0, 58.0}}, label: 'Your photo library is shown here, but “NWD FLUX” can only access the items you select.'
+                                                                  Other, 0x101c56920, {{82.0, 257.3}, {300.0, 0.3}}
+                                                                  Button, 0x101c56a40, {{82.0, 267.7}, {99.7, 20.3}}, label: 'Learn More…'
+                                                                    StaticText, 0x101c56b60, {{82.0, 267.7}, {99.7, 20.3}}, label: 'Learn More…'
+                                                                Button, 0x101c56c80, {{350.0, 158.0}, {30.0, 22.0}}, label: 'Close'
+                                                            Other, 0x101c56da0, {{0.0, 150.0}, {402.0, 162.0}}
+                                                              Other, 0x101c56ec0, {{20.0, 150.0}, {362.0, 150.0}}
+                                                                Image, 0x101c56fe0, {{32.0, 160.0}, {38.0, 38.0}}, identifier: 'PickerOnboardingHeaderViewIcon'
+                                                                StaticText, 0x101c57100, {{82.0, 162.0}, {268.0, 20.3}}, label: 'Private Access to Photos'
+                                                                StaticText, 0x101c57220, {{82.0, 188.3}, {268.0, 58.0}}, label: 'Your photo library is shown here, but “NWD FLUX” can only access the items you select.'
+                                                                Other, 0x101c57340, {{82.0, 257.3}, {300.0, 0.3}}
+                                                                Button, 0x101c57460, {{82.0, 267.7}, {99.7, 20.3}}, label: 'Learn More…'
+                                                                  StaticText, 0x101c57580, {{82.0, 267.7}, {99.7, 20.3}}, label: 'Learn More…'
+                                                              Button, 0x101c576a0, {{350.0, 158.0}, {30.0, 22.0}}, label: 'Close'
+                                                            Other, 0x101c577c0, {{0.0, 312.0}, {402.0, 402.3}}, identifier: 'photos_sectioned_layout'
+                                                              Other, 0x101c578e0, {{0.0, 312.0}, {402.0, 402.3}}, identifier: 'PXAssetsSectionLayout-Group'
+                                                                Other, 0x101c57a00, {{0.0, 312.0}, {402.0, 402.3}}, identifier: 'PXZoomablePhotosLayout-Group'
+                                                                  Other, 0x101c57b20, {{0.0, 312.0}, {402.0, 402.3}}, identifier: 'PXGZoomLayout-Group'
+                                                                    Other, 0x101c57c40, {{0.0, 312.0}, {402.0, 402.3}}, identifier: 'PXGDecoratingLayout-Group'
+                                                                      Other, 0x101c57d60, {{0.0, 312.0}, {402.0, 402.3}}, identifier: 'PXGGridLayout-Group', label: 'Photo, January 01, 1:49 AM, Photo, January 01, 1:49 AM, Video, six seconds, January 01, 1:49 AM, Photo, March 30, 2018, 7:14 PM, Photo, August 08, 2012, 9:55 PM, Photo, August 08, 2012, 9:29 PM, Photo, August 08, 2012, 6:52 PM, Photo, March 13, 2011, 12:17 AM, Photo, October 09, 2009, 9:09 PM'
+                                                                        Image, 0x101c580f0, {{0.0, 312.0}, {132.9, 133.0}}, identifier: 'PXGGridLayout-Info', label: 'Photo, January 01, 1:49 AM'
+                                                                        Image, 0x101b52140, {{134.6, 312.0}, {132.9, 133.0}}, identifier: 'PXGGridLayout-Info', label: 'Photo, January 01, 1:49 AM'
+                                                                        Image, 0x101b52260, {{269.1, 312.0}, {132.9, 133.0}}, identifier: 'PXGGridLayout-Info', label: 'Video, six seconds, January 01, 1:49 AM'
+                                                                        Image, 0x101b52380, {{0.0, 446.7}, {132.9, 133.0}}, identifier: 'PXGGridLayout-Info', label: 'Photo, March 30, 2018, 7:14 PM'
+                                                                        Image, 0x101b524a0, {{134.6, 446.7}, {132.9, 133.0}}, identifier: 'PXGGridLayout-Info', label: 'Photo, August 08, 2012, 9:55 PM'
+                                                                        Image, 0x101b525c0, {{269.1, 446.7}, {132.9, 133.0}}, identifier: 'PXGGridLayout-Info', label: 'Photo, August 08, 2012, 9:29 PM'
+                                                                        Image, 0x101b526e0, {{0.0, 581.3}, {132.9, 133.0}}, identifier: 'PXGGridLayout-Info', label: 'Photo, August 08, 2012, 6:52 PM'
+                                                                        Image, 0x101b52800, {{134.6, 581.3}, {132.9, 133.0}}, identifier: 'PXGGridLayout-Info', label: 'Photo, March 13, 2011, 12:17 AM'
+                                                                        Image, 0x101b52920, {{269.1, 581.3}, {132.9, 133.0}}, identifier: 'PXGGridLayout-Info', label: 'Photo, October 09, 2009, 9:09 PM'
+                                                                  Other, 0x101b52a40, {{0.0, 312.0}, {402.0, 0.0}}, identifier: 'PXZoomableInlineHeadersLayout-Group'
+                                                            Other, 0x101b52b60, {{369.0, 150.0}, {30.0, 638.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                              Other, 0x101b52c80, {{396.0, 226.7}, {3.0, 558.3}}
+                                                            Other, 0x101b52da0, {{56.0, 755.0}, {290.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                              Other, 0x101b52ec0, {{59.0, 782.0}, {284.0, 3.0}}
+                                                          Other, 0x101b52fe0, {{369.0, 150.0}, {30.0, 638.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                            Other, 0x101b53100, {{396.0, 226.7}, {3.0, 558.3}}
+                                                          Other, 0x101b53220, {{56.0, 755.0}, {290.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                            Other, 0x101b53340, {{59.0, 782.0}, {284.0, 3.0}}
+                                              Other, 0x101b53460, {{0.0, 72.0}, {402.0, 802.0}}
+                                                Other, 0x101b53580, {{0.0, 72.0}, {402.0, 802.0}}
+                                                  Other, 0x101b536a0, {{0.0, 788.0}, {402.0, 86.0}}
+                                                    Other, 0x101b537c0, {{28.0, 798.0}, {346.0, 48.0}}
+                                                      Other, 0x101b538e0, {{28.0, 798.0}, {346.0, 48.0}}
+                                                        Other, 0x101b53a00, {{28.0, 798.0}, {0.0, 0.0}}
+                                                          Other, 0x101b53b20, {{28.0, 798.0}, {48.0, 48.0}}
+                                                            Other, 0x101c58210, {{28.0, 798.0}, {48.0, 48.0}}
+                                                              Other, 0x101c58330, {{33.0, 803.0}, {38.0, 38.0}}
+                                                                Other, 0x101c58450, {{33.0, 803.0}, {38.0, 38.0}}
+                                                                  Button, 0x101c58570, {{33.0, 803.0}, {38.0, 38.0}}, identifier: 'Sort and Filter', label: 'Sort and Filter'
+                                                          Other, 0x101c58690, {{326.0, 798.0}, {48.0, 48.0}}
+                                                            Other, 0x101c587b0, {{326.0, 798.0}, {48.0, 48.0}}
+                                                              Other, 0x101c588d0, {{331.0, 803.0}, {38.0, 38.0}}
+                                                                Other, 0x101c589f0, {{331.0, 803.0}, {38.0, 38.0}}
+                                                                  Button, 0x101c58b10, {{331.0, 803.0}, {38.0, 38.0}}, label: 'Search'
+                                                      Other, 0x101c58c30, {{28.0, 798.0}, {346.0, 48.0}}
+                                                        Other, 0x101b53c40, {{28.0, 798.0}, {0.0, 0.0}}
+                                                          Other, 0x101b53d60, {{130.0, 798.0}, {142.0, 48.0}}
+                                                            Other, 0x101b53e80, {{130.0, 798.0}, {142.0, 48.0}}
+                                                              Other, 0x101b53fa0, {{135.0, 806.0}, {132.0, 32.0}}
+                                                                Other, 0x101c58d50, {{135.0, 806.0}, {132.0, 32.0}}
+                                                                  Other, 0x101c58e70, {{135.0, 806.0}, {132.0, 32.0}}
+                                                                    Other, 0x101c58f90, {{135.0, 806.0}, {132.0, 32.0}}
+                                                                      StaticText, 0x101c590b0, {{156.5, 805.8}, {89.0, 18.0}}, label: 'Select Items'
+                                                                      StaticText, 0x101c591d0, {{137.0, 823.8}, {128.0, 14.3}}, label: ' Location Is Included'
+                                        Other, 0x101c592f0, {{0.0, 72.0}, {402.0, 802.0}}
+                                          Other, 0x101c59410, {{0.0, 72.0}, {402.0, 802.0}}
+    Window, 0x101c59530, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101c59650, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101c59770, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10185c730, pid: 10041, label: 'NWD FLUX'
+Query chain:
+ →Find: Target Application 'com.nexusworksdigital.flux'
+  Output: {
+    Application, 0x106ad6790, pid: 10041, label: 'NWD FLUX'
+  }

@@ -1,0 +1,24 @@
+som conta.mp4 inteiro 1 inicio 4 dur 8
+som conta.mp4 inteiro 2 inicio 4 dur 8
+som conta.mp4 separado 1 inicio 4 dur 8
+som conta.mp4 separado 2 inicio 4 dur 8
+som IMG_0001.MOV inteiro 1 FALHOU EncodingError: Decoding failed
+som IMG_0001.MOV inteiro 2 FALHOU EncodingError: Decoding failed
+som IMG_0001.MOV separado 1 inicio 4 dur 6.013958333333333
+som IMG_0001.MOV separado 2 inicio 4 dur 6.013958333333333
+pronto
+abriu o seletor image/*,video/*,audio/*
+estado 0 ["home",null,null,false,0,"",[]]
+estado 66 ["auto",3,"Filme de viagem",true,0,"Estilo sugerido: Filme de viagem. Troque em Estilo\n",[[1080,1920,4,1.8,0]]]
+estado 67.5 ["auto",3,"Filme de viagem",true,1,"Estilo sugerido: Filme de viagem. Troque em Estilo\n",[[1080,1920,4,1.8,0]]]
+estado 69 ["auto",3,"Filme de viagem",true,2.4,"",[[1080,1920,4,1.8,0]]]
+estado 70.5 ["auto",3,"Filme de viagem",true,3.9,"",[[1080,1920,4,1.8,0]]]
+estado 72 ["auto",3,"Filme de viagem",true,5.4,"",[[1080,1920,4,1.8,0]]]
+estado 73.5 ["auto",3,"Filme de viagem",true,6.8,"",[[1080,1920,4,1.8,0]]]
+estado 75 ["auto",3,"Filme de viagem",true,8.4,"",[[1080,1920,4,2.8,0]]]
+estado 76.5 ["auto",3,"Filme de viagem",true,9.9,"",[[1080,1920,4,3.6,0]]]
+estado 78 ["auto",3,"Filme de viagem",true,11.4,"",[[1080,1920,4,3.6,0]]]
+estado 79.5 ["auto",3,"Filme de viagem",true,12.9,"",[[1080,1920,4,3.2,0]]]
+estado 81 ["auto",3,"Filme de viagem",true,14.4,"",[[1080,1920,4,3.5,0]]]
+estado 82.5 ["auto",3,"Filme de viagem",true,15.9,"",[[1080,1920,4,5,0]]]
+estado 84 ["auto",3,"Filme de viagem",false,16.8,"",[[1080,1920,4,6,0]]]

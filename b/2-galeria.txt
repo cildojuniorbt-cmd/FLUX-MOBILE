@@ -1,0 +1,83 @@
+Attributes: Application, 0x101b63ed0, pid: 14331, label: 'NWD FLUX'
+Element subtree:
+ →Application, 0x101b63ed0, pid: 14331, label: 'NWD FLUX'
+    Window (Main), 0x101b66d50, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101b685e0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101b68700, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x101b68490, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          WebView, 0x101b62350, {{0.0, 0.0}, {402.0, 874.0}}
+            WebView, 0x101b68820, {{0.0, 0.0}, {402.0, 874.0}}
+              WebView, 0x101b68940, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x101b68a60, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x101b68b80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x101b68ca0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x101b68dc0, {{0.0, 0.0}, {402.0, 874.0}}, label: 'NWD FLUX MOBILE', Focused
+                        Other, 0x101b68ee0, {{0.0, 0.0}, {402.0, 781.0}}, label: 'main', Focused
+                          Other, 0x101b69000, {{0.0, 0.0}, {402.0, 123.0}}, label: 'section header', Focused
+                            Button, 0x101b69120, {{12.0, 68.0}, {151.0, 48.0}}, label: 'NWD FLUX MOBILE, início', Focused
+                            Button, 0x101b69240, {{312.0, 68.0}, {38.0, 48.0}}, label: 'Configurações', Focused
+                            Button, 0x101b69360, {{352.0, 68.0}, {38.0, 48.0}}, label: 'Notificações', Focused
+                          Button, 0x101b695b0, {{16.0, 143.0}, {370.0, 58.0}}, label: 'Novo projeto', Focused
+                          Button, 0x101b696d0, {{16.0, 213.0}, {370.0, 58.0}}, label: 'FLUX Beat', Focused
+                          Button, 0x101b697f0, {{16.0, 283.0}, {370.0, 58.0}}, label: 'Abrir projeto', Focused
+                          Other, 0x101b69910, {{16.0, 367.0}, {370.0, 23.0}}, label: 'Projetos recentes', value: 1, Focused
+                            StaticText, 0x101b69a30, {{16.0, 367.0}, {145.0, 22.0}}, label: 'Projetos recentes', value: Projetos recentes, Focused
+                          Other, 0x101b69b50, {{16.0, 402.0}, {370.0, 94.0}}, label: 'Documentário Obra, article', Focused
+                            Button, 0x101b69c70, {{28.0, 414.0}, {284.0, 70.0}}, label: 'Documentário Obra 12/12/2026, 16:9 00:00:26:00', Focused
+                            Button, 0x101b69d90, {{326.0, 425.0}, {48.0, 48.0}}, label: 'Opções de Documentário Obra', Focused
+                          Other, 0x101b69eb0, {{16.0, 508.0}, {370.0, 94.0}}, label: 'Videoclipe Oficial, article', Focused
+                            Button, 0x101b69fd0, {{28.0, 520.0}, {284.0, 70.0}}, label: 'Videoclipe Oficial 08/12/2026, 9:16 00:00:20:00', Focused
+                            Button, 0x101b6a0f0, {{326.0, 531.0}, {48.0, 48.0}}, label: 'Opções de Videoclipe Oficial', Focused
+                          Other, 0x101b6a210, {{16.0, 614.0}, {370.0, 94.0}}, label: 'Curta Metragem, article', Focused
+                            Button, 0x101b6a330, {{28.0, 626.0}, {284.0, 70.0}}, label: 'Curta Metragem 04/12/2026, 16:9 00:00:21:00', Focused
+                            Button, 0x101b65550, {{326.0, 637.0}, {48.0, 48.0}}, label: 'Opções de Curta Metragem', Focused
+                        Other, 0x101b65670, {{0.0, 781.0}, {402.0, 93.0}}, label: 'navigation', Focused
+                          Button, 0x101b65790, {{0.0, 782.0}, {101.0, 58.0}}, label: 'Início', Focused
+                          Button, 0x101b658b0, {{100.0, 782.0}, {102.0, 58.0}}, label: 'Projetos', Focused
+                          Button, 0x101b659d0, {{201.0, 782.0}, {101.0, 58.0}}, label: 'Modelos', Focused
+                          Button, 0x101b65af0, {{301.0, 782.0}, {102.0, 58.0}}, label: 'Exportações', Focused
+              Other, 0x101b65c10, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barra de rolagem vertical, 1 página', value: 0%
+                Other, 0x101b65d30, {{396.0, 808.0}, {3.0, 7.0}}
+              Other, 0x101b65e50, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de rolagem horizontal, 1 página', value: 0%
+                Other, 0x101b65f70, {{336.0, 868.0}, {7.0, 3.0}}
+              Other, 0x101b66090, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barra de rolagem vertical, 1 página', value: 0%
+                Other, 0x101b661b0, {{396.0, 808.0}, {3.0, 7.0}}
+              Other, 0x101b662d0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de rolagem horizontal, 1 página', value: 0%
+                Other, 0x101b663f0, {{336.0, 868.0}, {7.0, 3.0}}
+      Other, 0x101b66510, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101b66630, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x101b66750, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x101b66870, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x101b66990, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x101b597b0, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x101b598d0, {{0.0, 62.0}, {402.0, 812.0}}
+                  Other, 0x101b599f0, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x101b59b10, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x101b59c30, {{0.0, 62.0}, {402.0, 812.0}}
+                        NavigationBar, 0x101b59d50, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'PUPickerUnavailableView'
+                          Button, 0x101b59e70, {{20.0, 82.0}, {36.0, 36.0}}, label: 'Cancelar'
+                        Other, 0x101b59f90, {{0.0, 62.0}, {402.0, 812.0}}
+                          Other, 0x101b5a0b0, {{0.0, 62.0}, {402.0, 812.0}}
+                            Other, 0x101b5a1d0, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x101b5a2f0, {{0.0, 62.0}, {402.0, 812.0}}
+                                Other, 0x101b5a410, {{0.0, 62.0}, {402.0, 812.0}}
+                                  ActivityIndicator, 0x101b5a530, {{185.0, 457.0}, {32.0, 32.0}}, label: 'Em andamento', value: 1
+                                  StaticText, 0x101b5a650, {{154.7, 497.0}, {92.7, 18.0}}, label: 'Carregando…'
+                              Other, 0x101b5a770, {{0.0, 62.0}, {402.0, 812.0}}
+                                Other, 0x101b5a890, {{0.0, 62.0}, {402.0, 812.0}}
+                                  ActivityIndicator, 0x101b5a9b0, {{185.0, 457.0}, {32.0, 32.0}}, label: 'Em andamento', value: 1
+                                  StaticText, 0x101b5aad0, {{154.7, 497.0}, {92.7, 18.0}}, label: 'Carregando…'
+                        Other, 0x101b5abf0, {{0.0, 62.0}, {402.0, 812.0}}
+                          Other, 0x101b5ad10, {{0.0, 62.0}, {402.0, 812.0}}
+                  Other, 0x101b5ae30, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x101b5af50, {{0.0, 62.0}, {402.0, 812.0}}
+    Window, 0x101b5b070, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101b5b190, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101b5b2b0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x101b63ed0, pid: 14331, label: 'NWD FLUX'
+Query chain:
+ →Find: Target Application 'com.nexusworksdigital.flux'
+  Output: {
+    Application, 0x101c65c50, pid: 14331, label: 'NWD FLUX'
+  }

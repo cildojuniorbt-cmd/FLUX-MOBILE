@@ -1,0 +1,85 @@
+Attributes: Application, 0x101b86540, pid: 14331, label: 'NWD FLUX'
+Element subtree:
+ →Application, 0x101b86540, pid: 14331, label: 'NWD FLUX'
+    Window (Main), 0x1018b0910, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101815180, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10183d2e0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10183f620, {{0.0, 0.0}, {402.0, 874.0}}
+          WebView, 0x10182d450, {{0.0, 0.0}, {402.0, 874.0}}
+            WebView, 0x10183c520, {{0.0, 0.0}, {402.0, 874.0}}
+              WebView, 0x101843e80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1018841e0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10183b410, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x101853080, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x101854f50, {{0.0, 0.0}, {402.0, 874.0}}, label: 'NWD FLUX MOBILE', Focused
+                        Other, 0x10180b330, {{0.0, 0.0}, {402.0, 781.0}}, label: 'main', Focused
+                          Other, 0x10185c6f0, {{0.0, 0.0}, {402.0, 123.0}}, label: 'section header', Focused
+                            Button, 0x1018429a0, {{12.0, 68.0}, {151.0, 48.0}}, label: 'NWD FLUX MOBILE, início', Focused
+                            Button, 0x101841560, {{312.0, 68.0}, {38.0, 48.0}}, label: 'Configurações', Focused
+                            Button, 0x101826a00, {{352.0, 68.0}, {38.0, 48.0}}, label: 'Notificações', Focused
+                          Button, 0x101854c00, {{16.0, 143.0}, {370.0, 58.0}}, label: 'Novo projeto', Focused
+                          Button, 0x101841c20, {{16.0, 213.0}, {370.0, 58.0}}, label: 'FLUX Beat', Focused
+                          Button, 0x101841220, {{16.0, 283.0}, {370.0, 58.0}}, label: 'Abrir projeto', Focused
+                          Other, 0x101827850, {{16.0, 367.0}, {370.0, 23.0}}, label: 'Projetos recentes', value: 1, Focused
+                            StaticText, 0x10187bba0, {{16.0, 367.0}, {145.0, 22.0}}, label: 'Projetos recentes', value: Projetos recentes, Focused
+                          Other, 0x101841f90, {{16.0, 402.0}, {370.0, 94.0}}, label: 'Documentário Obra, article', Focused
+                            Button, 0x1018418b0, {{28.0, 414.0}, {284.0, 70.0}}, label: 'Documentário Obra 12/12/2026, 16:9 00:00:26:00', Focused
+                            Button, 0x10183be50, {{326.0, 425.0}, {48.0, 48.0}}, label: 'Opções de Documentário Obra', Focused
+                          Other, 0x10183b780, {{16.0, 508.0}, {370.0, 94.0}}, label: 'Videoclipe Oficial, article', Focused
+                            Button, 0x10183c1b0, {{28.0, 520.0}, {284.0, 70.0}}, label: 'Videoclipe Oficial 08/12/2026, 9:16 00:00:20:00', Focused
+                            Button, 0x10183d9f0, {{326.0, 531.0}, {48.0, 48.0}}, label: 'Opções de Videoclipe Oficial', Focused
+                          Other, 0x10181e800, {{16.0, 614.0}, {370.0, 94.0}}, label: 'Curta Metragem, article', Focused
+                            Button, 0x10183cbe0, {{28.0, 626.0}, {284.0, 70.0}}, label: 'Curta Metragem 04/12/2026, 16:9 00:00:21:00', Focused
+                            Button, 0x101842640, {{326.0, 637.0}, {48.0, 48.0}}, label: 'Opções de Curta Metragem', Focused
+                        Other, 0x1018433c0, {{0.0, 781.0}, {402.0, 93.0}}, label: 'navigation', Focused
+                          Button, 0x1018422e0, {{0.0, 782.0}, {101.0, 58.0}}, label: 'Início', Focused
+                          Button, 0x10188e560, {{100.0, 782.0}, {102.0, 58.0}}, label: 'Projetos', Focused
+                          Button, 0x10188e1e0, {{201.0, 782.0}, {101.0, 58.0}}, label: 'Modelos', Focused
+                          Button, 0x10188f390, {{301.0, 782.0}, {102.0, 58.0}}, label: 'Exportações', Focused
+              Other, 0x101842d00, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barra de rolagem vertical, 1 página', value: 0%
+                Other, 0x101875830, {{396.0, 808.0}, {3.0, 7.0}}
+              Other, 0x10183b0c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de rolagem horizontal, 1 página', value: 0%
+                Other, 0x10183f280, {{336.0, 868.0}, {7.0, 3.0}}
+              Other, 0x10183ef10, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barra de rolagem vertical, 1 página', value: 0%
+                Other, 0x101840eb0, {{396.0, 808.0}, {3.0, 7.0}}
+              Other, 0x101840050, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de rolagem horizontal, 1 página', value: 0%
+                Other, 0x10183f9a0, {{336.0, 868.0}, {7.0, 3.0}}
+      Other, 0x10183fd00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101840b60, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x101831a80, {{91.7, 230.0}, {250.0, 104.0}}
+            Other, 0x10182e240, {{91.7, 230.0}, {250.0, 104.0}}
+              Other, 0x101839fa0, {{91.7, 230.0}, {250.0, 104.0}}
+                Other, 0x10183a310, {{91.7, 230.0}, {250.0, 104.0}}
+                CollectionView, 0x10183a670, {{91.7, 230.0}, {250.0, 874.0}}
+                  Cell, 0x10181c2f0, {{91.7, 240.0}, {250.0, 42.0}}
+                    Button, 0x1018676b0, {{91.7, 240.0}, {250.0, 42.0}}, label: 'Fototeca'
+                      Image, 0x101867a30, {{115.3, 251.7}, {24.7, 19.0}}, identifier: 'photo.on.rectangle', label: 'photo.on.rectangle'
+                  Cell, 0x1018695b0, {{91.7, 282.0}, {250.0, 42.0}}
+                    Button, 0x10187b190, {{91.7, 282.0}, {250.0, 42.0}}, label: 'Escolher Arquivos'
+                      Image, 0x10187b4e0, {{116.3, 294.7}, {23.0, 17.3}}, identifier: 'folder', label: 'mover'
+                  Other, 0x101869920, {{308.7, 260.0}, {30.0, 44.0}}, label: 'Barra de rolagem vertical, 1 página', value: 0%
+                    Other, 0x101869c70, {{335.7, 263.0}, {3.0, 38.0}}
+                  Other, 0x101869fd0, {{153.7, 271.0}, {188.0, 30.0}}, label: 'Barra de rolagem horizontal, 1 página', value: 0%
+                    Other, 0x101875150, {{156.7, 298.0}, {182.0, 3.0}}
+                  Other, 0x1018754d0, {{308.7, 260.0}, {30.0, 44.0}}, label: 'Barra de rolagem vertical, 1 página', value: 0%
+                    Other, 0x101878b00, {{335.7, 263.0}, {3.0, 38.0}}
+                  Other, 0x101875b90, {{153.7, 271.0}, {188.0, 30.0}}, label: 'Barra de rolagem horizontal, 1 página', value: 0%
+                    Other, 0x101878e50, {{156.7, 298.0}, {182.0, 3.0}}
+              Other, 0x10187a3b0, {{91.7, 230.0}, {250.0, 104.0}}
+                Other, 0x101879ce0, {{91.7, 230.0}, {250.0, 104.0}}
+                  Other, 0x101879960, {{91.7, 230.0}, {250.0, 104.0}}
+                    Other, 0x10187a720, {{91.7, 230.0}, {250.0, 104.0}}
+                      Other, 0x10187ae10, {{91.7, 230.0}, {250.0, 104.0}}
+                        Other, 0x10187aa90, {{91.7, 230.0}, {250.0, 44.0}}
+                    Other, 0x101875ef0, {{91.7, 230.0}, {250.0, 104.0}}
+                      Other, 0x101876240, {{91.7, 230.0}, {250.0, 44.0}}
+    Window, 0x1018776b0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101876ca0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101876ff0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x101b86540, pid: 14331, label: 'NWD FLUX'
+Query chain:
+ →Find: Target Application 'com.nexusworksdigital.flux'
+  Output: {
+    Application, 0x101b4b000, pid: 14331, label: 'NWD FLUX'
+  }

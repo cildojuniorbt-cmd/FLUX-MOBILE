@@ -1,0 +1,64 @@
+Attributes: Application, 0x101b9a680, pid: 14331, label: 'NWD FLUX'
+Element subtree:
+ →Application, 0x101b9a680, pid: 14331, label: 'NWD FLUX'
+    Window (Main), 0x101c8f210, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101cc6590, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101cc66b0, {{0.0, 0.0}, {402.0, 874.0}}
+          WebView, 0x101cc62f0, {{0.0, 0.0}, {402.0, 874.0}}
+            WebView, 0x101cc6410, {{0.0, 0.0}, {402.0, 874.0}}
+              WebView, 0x101cc67d0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x101cc68f0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x101cc6a10, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x101cc6b30, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x101cc6c50, {{0.0, 0.0}, {402.0, 874.0}}, label: 'NWD FLUX MOBILE', Focused
+                        Other, 0x101cc6d70, {{0.0, 0.0}, {402.0, 874.0}}, label: 'main', Focused
+                          Other, 0x101cc6e90, {{0.0, 0.0}, {402.0, 123.0}}, label: 'section header', Focused
+                            Button, 0x101cc6fb0, {{12.0, 68.0}, {151.0, 48.0}}, label: 'NWD FLUX MOBILE, início', Focused
+                            Button, 0x1018b6a60, {{312.0, 68.0}, {38.0, 48.0}}, label: 'Configurações', Focused
+                            Button, 0x101871760, {{352.0, 68.0}, {38.0, 48.0}}, label: 'Fechar o modelo', Focused
+                          StaticText, 0x101b90210, {{12.0, 133.0}, {111.0, 19.0}}, label: 'Filme de viagem', value: Filme de viagem, Focused
+                          Other, 0x101b8b480, {{332.0, 127.0}, {58.0, 32.0}}, label: 'Proporção', value: 16:9, Focused
+                          Other, 0x101cc70d0, {{12.0, 163.0}, {378.0, 414.0}}, label: 'Monitor, region', Focused
+                            Slider, 0x101cc71f0, {{13.0, 487.0}, {376.0, 45.0}}, label: 'Posição no projeto', value: 00:00:06:07, Focused
+                            Button, 0x101cc7310, {{19.0, 526.0}, {48.0, 49.0}}, label: 'Corte anterior', Focused
+                            Button, 0x101cc7430, {{69.0, 528.0}, {44.0, 45.0}}, label: 'Pausar', Focused
+                            Button, 0x101cc7550, {{115.0, 526.0}, {48.0, 49.0}}, label: 'Próximo corte', Focused
+                            Button, 0x10183be50, {{335.0, 526.0}, {48.0, 49.0}}, label: 'Tela cheia', Focused
+                          Other, 0x1018559b0, {{0.0, 585.0}, {402.0, 290.0}}, label: 'Montagem, region', Focused
+                            Other, 0x101cc7670, {{12.0, 585.0}, {378.0, 47.0}}, label: 'Partes do modelo', Focused
+                              Switch, 0x101cc7790, {{13.0, 586.0}, {94.0, 45.0}}, label: 'Mídias', value: 1, Focused
+                              Switch, 0x101cc78b0, {{107.0, 586.0}, {94.0, 45.0}}, label: 'Estilo', value: 0, Focused
+                              Switch, 0x101cc79d0, {{201.0, 586.0}, {94.0, 45.0}}, label: 'Textos', value: 0, Focused
+                              Switch, 0x101cc7af0, {{295.0, 586.0}, {94.0, 45.0}}, label: 'Música', value: 0, Focused
+                            Button, 0x101b8da60, {{12.0, 643.0}, {70.0, 111.0}}, label: 'Mídia 1, IMG_0003.jpeg', Focused
+                            Button, 0x101bbd9f0, {{89.0, 643.0}, {70.0, 111.0}}, label: 'Mídia 2, IMG_0002.jpeg', Focused
+                            Button, 0x101b8c040, {{166.0, 643.0}, {70.0, 111.0}}, label: 'Mídia 3, IMG_0001.mov', Focused
+                            Button, 0x101bbde10, {{243.0, 643.0}, {70.0, 111.0}}, label: 'Mídia 4, IMG_0111.jpeg', Focused
+                            Button, 0x101b57eb0, {{320.0, 643.0}, {71.0, 111.0}}, label: 'Mídia 5, IMG_0005.jpeg', Focused
+                            Button, 0x101b95100, {{12.0, 761.0}, {70.0, 111.0}}, label: 'Mídia 6, IMG_0004.jpeg', Focused
+                            Button, 0x101b978d0, {{89.0, 761.0}, {70.0, 111.0}}, label: 'Mídia 7, IMG_0003.jpeg', Focused
+                            Button, 0x101b8e6e0, {{166.0, 761.0}, {70.0, 111.0}}, label: 'Mídia 8, IMG_0001.jpeg', Focused
+                            Button, 0x101863c50, {{243.0, 761.0}, {70.0, 111.0}}, label: 'Mídia 9, IMG_0002.jpeg', Focused
+                            Button, 0x101868130, {{320.0, 761.0}, {71.0, 111.0}}, label: 'Adicionar mais mídias', Focused
+                            Other, 0x101b8d220, {{12.0, 881.0}, {378.0, 33.0}}, Focused
+                              StaticText, 0x10183d2e0, {{12.0, 881.0}, {290.0, 32.0}}, label: 'Toque em uma mídia para trocar, mudar a ordem, o enquadramento ou o trecho.', value: Toque em uma mídia..., Focused
+                            Button, 0x101cc7c10, {{12.0, 921.0}, {378.0, 49.0}}, label: 'Embaralhar a ordem', Focused
+                            Button, 0x101cc7d30, {{12.0, 778.0}, {378.0, 52.0}}, label: 'Pronto, abrir no editor', Focused
+              Other, 0x101cc7e50, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barra de rolagem vertical, 1 página', value: 0%
+                Other, 0x101cc7f70, {{396.0, 808.0}, {3.0, 7.0}}
+              Other, 0x101cc8090, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de rolagem horizontal, 1 página', value: 0%
+                Other, 0x101cc81b0, {{336.0, 868.0}, {7.0, 3.0}}
+              Other, 0x101cc82d0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barra de rolagem vertical, 1 página', value: 0%
+                Other, 0x101cc83f0, {{396.0, 808.0}, {3.0, 7.0}}
+              Other, 0x101cc8510, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de rolagem horizontal, 1 página', value: 0%
+                Other, 0x101cc8630, {{336.0, 868.0}, {7.0, 3.0}}
+    Window, 0x101b5c470, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101bc5f20, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101867a30, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x101b9a680, pid: 14331, label: 'NWD FLUX'
+Query chain:
+ →Find: Target Application 'com.nexusworksdigital.flux'
+  Output: {
+    Application, 0x101cf3af0, pid: 14331, label: 'NWD FLUX'
+  }
