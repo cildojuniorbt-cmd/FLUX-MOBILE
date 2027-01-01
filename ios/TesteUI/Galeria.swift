@@ -24,7 +24,7 @@ final class Galeria: XCTestCase {
         app.launchEnvironment["FLUX_PASTA"] = pasta
         app.launch()
         sleep(10)
-        guard let b = acha((env["FLUX_BOTAO"] ?? "").components(separatedBy: "|"), 40) else { foto("sem-botao"); arvore("sem-botao"); return XCTFail("botão") }
+        guard let b = acha((env["FLUX_BOTAO"] ?? "").components(separatedBy: "|"), 180) else { foto("sem-botao"); arvore("sem-botao"); return XCTFail("botão") }
         b.tap(); sleep(3); foto("1-menu"); arvore("1-menu")
         if let f = acha(["Photo Library", "Fototeca", "Biblioteca de Fotos", "Galeria", "Fotos"], 8) { f.tap() }
         sleep(7); foto("2-galeria"); arvore("2-galeria")

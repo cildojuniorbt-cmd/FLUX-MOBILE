@@ -11,6 +11,7 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
 
     private var web: WKWebView!
     private let gravador = Gravador()
+    private var abriu = false
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
@@ -49,6 +50,10 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
     override func viewDidLoad() {
         super.viewDidLoad()
         abrir()
+        // se a página não abrir, tenta mais uma vez em vez de deixar a tela vazia
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) { [weak self] in
+            if let self, !self.abriu { self.abrir() }
+        }
     }
 
     private func abrir(volta: Bool = false) {
@@ -97,6 +102,9 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
             a.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
             a.popoverPresentationController?.permittedArrowDirections = []
             present(a, animated: true)
+            replyHandler(true, nil)
+        case "pronto":
+            abriu = true
             replyHandler(true, nil)
         case "texto":
             let a = UIActivityViewController(activityItems: [m["t"] as? String ?? ""], applicationActivities: nil)

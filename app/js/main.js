@@ -225,3 +225,4 @@ addEventListener('flux-cheio',()=>toast('O aparelho está sem espaço para guard
 const bringBack=async()=>{const ids=[...new Set(S.projects.flatMap(p=>[...p.clips.map(c=>c.src),p.cover]))].filter(Boolean);const n=await restore(ids);if(n)console.info('midias ausentes',n);if(['home','projects'].includes(S.route)&&ids.some(i=>M[i]))render()};
 setTimeout(()=>bringBack().then(()=>Gu.tidy(K.uses)).catch(()=>{}),300);
 if(/volta=1/.test(location.search)){nota('o sistema fechou a página por falta de memória');history.replaceState(null,'','index.html');setTimeout(()=>toast('O iPhone ficou sem memória e o FLUX reabriu. Os seus projetos continuam aqui.','relato','Enviar relatório'),900)}
+if(NATIVO)pedir('pronto').catch(()=>{});
