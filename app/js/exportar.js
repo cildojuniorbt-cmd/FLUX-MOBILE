@@ -1,6 +1,6 @@
 // Real export. Every frame goes through the same picture engine and the same titles as the monitor, is encoded on the device (WebCodecs) and written
 // to an MP4. The sound is mixed apart, sample by sample. In the iPhone app the file goes straight to the app, which adds the sound and saves to Photos.
-import {M} from './media.js';import {S,val,prop,fade,clamp} from './store.js';import {engine} from './gl.js';import {draw} from './motion.js';import {NATIVO,pedir,b64} from './nativo.js';
+import {M,decoded} from './media.js';import {S,val,prop,fade,clamp} from './store.js';import {engine} from './gl.js';import {draw} from './motion.js';import {NATIVO,pedir,b64} from './nativo.js';
 import {Muxer,ArrayBufferTarget,StreamTarget} from './mp4-muxer.js';
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),HZ=48000;
 export const has=()=>typeof VideoEncoder!=='undefined';
@@ -38,12 +38,12 @@ const where=(c,t)=>c.off+(t-c.start)*prop(c,'speed')/100;
 /** Changes the speed and keeps the pitch (overlap-add with a search for the best match). */
 export function stretch(x,sp){const n=1024,hop=n/2,look=256,len=Math.max(1,Math.floor(x.length/sp)),o=new Float32Array(len+n),w=new Float32Array(n);for(let i=0;i<n;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/n);let prev=0;for(let k=0;k*hop<len;k++){let b=Math.round(k*hop*sp);if(k){const want=prev+hop;let best=-1e9,at=b;for(let d=-look;d<=look;d+=4){const p=b+d;if(p<0||p+n>=x.length||want+n>=x.length)continue;let s=0,e=1e-6;for(let i=0;i<n;i+=8){s+=x[want+i]*x[p+i];e+=x[p+i]**2}s/=Math.sqrt(e);if(s>best){best=s;at=p}}b=at}for(let i=0;i<n;i++)o[k*hop+i]+=(x[b+i]||0)*(k?w[i]:i<hop?1:w[i]);prev=b}return o.subarray(0,len)}
 const dec=new Map;
-async function decode(id){if(dec.has(id))return dec.get(id);let d=null;const m=M[id],AC=self.OfflineAudioContext||self.webkitOfflineAudioContext;try{const f=m.file;if(f&&f.size>7e8)throw Error('grande');d=await new AC(2,1,HZ).decodeAudioData(await (f||await (await fetch(m.url)).blob()).arrayBuffer())}catch(e){}dec.set(id,d);return d}
+async function decode(id){if(dec.has(id))return dec.get(id);let d=null;const m=M[id];try{d=await decoded(m,HZ)}catch(e){}dec.set(id,d);return d}
 const knee=v=>{const a=Math.abs(v);return a<.85?v:Math.sign(v)*(.85+.15*Math.tanh((a-.85)/.15))};
 /** The whole mix as 16-bit stereo, or null when nothing sounds. `heard` says whether a track is on. */
 export async function mix(clips,total,{heard,db,step=()=>{},stop=()=>false}){const L=clips.filter(c=>/^[AV]/.test(c.tr)&&!c.mu&&heard(c.tr)&&['vid','aud'].includes(M[c.src]?.type)),miss=[];dec.clear();const N=Math.ceil(total*HZ),out=new Int16Array(N*2),T=[];
-  for(const c of L){step();if(stop())return null;const d=await decode(c.src);if(!d){if(M[c.src].type==='aud')miss.push(c.name);continue}const sp=clamp(prop(c,'speed')/100,.25,4);if(sp===1){T.push({c,d,off:c.off,left:d.duration-c.off});continue}
-    const a=Math.max(0,Math.floor(c.off*d.sampleRate)),b=Math.min(d.length,Math.ceil((c.off+c.dur*sp)*d.sampleRate));if(b<=a)continue;const ch=[0,Math.min(1,d.numberOfChannels-1)].map(i=>stretch(d.getChannelData(i).subarray(a,b),sp)),nb=new AudioBuffer({length:ch[0].length,numberOfChannels:2,sampleRate:d.sampleRate});ch.forEach((x,i)=>nb.copyToChannel(x,i));T.push({c,d:nb,off:0,left:nb.duration})}
+  for(const c of L){step();if(stop())return null;const q=await decode(c.src),d=q?.d,sk=q?.skip||0;if(!d){if(M[c.src].type==='aud')miss.push(c.name);continue}const sp=clamp(prop(c,'speed')/100,.25,4);if(sp===1){T.push({c,d,off:c.off+sk,left:d.duration-sk-c.off});continue}
+    const a=Math.max(0,Math.floor((c.off+sk)*d.sampleRate)),b=Math.min(d.length,Math.ceil((c.off+sk+c.dur*sp)*d.sampleRate));if(b<=a)continue;const ch=[0,Math.min(1,d.numberOfChannels-1)].map(i=>stretch(d.getChannelData(i).subarray(a,b),sp)),nb=new AudioBuffer({length:ch[0].length,numberOfChannels:2,sampleRate:d.sampleRate});ch.forEach((x,i)=>nb.copyToChannel(x,i));T.push({c,d:nb,off:0,left:nb.duration})}
   if(!T.length)return {pcm:null,miss};const PART=30;
   for(let a=0;a<total;a+=PART){step();if(stop())return null;const b=Math.min(total,a+PART),n=Math.max(1,Math.min(N,Math.round(b*HZ))-Math.round(a*HZ)),ac=new (self.OfflineAudioContext||self.webkitOfflineAudioContext)(2,n,HZ);
     for(const {c,d,off,left} of T){const s=Math.max(a,c.start),e=Math.min(b,c.start+Math.min(c.dur,left));if(e-s<.002)continue;const src=ac.createBufferSource(),g=ac.createGain(),P=Math.max(2,Math.ceil((e-s)/.04)),V=new Float32Array(P);for(let i=0;i<P;i++){const t=Math.min(s+(e-s)*i/(P-1),c.start+c.dur-1e-4);V[i]=clamp(db(c,t)*fade(c,t),0,4)}src.buffer=d;g.gain.setValueCurveAtTime(V,s-a,e-s);src.connect(g);g.connect(ac.destination);src.start(s-a,off+s-c.start,e-s)}

@@ -2,7 +2,7 @@ import XCTest
 
 /// Toca na tela como uma pessoa: abre a galeria do iPhone pelo botão do app, escolhe três mídias e espera a edição montar.
 final class Galeria: XCTestCase {
-    private var pasta = ""
+    private var pasta = "", lado = ""
     private let app = XCUIApplication()
 
     private func foto(_ n: String) {
@@ -19,6 +19,7 @@ final class Galeria: XCTestCase {
 
     private func escolhe(_ lado: String) {
         let env = ProcessInfo.processInfo.environment
+        self.lado = lado
         pasta = (env["FLUX_PASTA"] ?? "/tmp/flux-ui") + "/" + lado
         app.launchEnvironment["FLUX_PASTA"] = pasta
         app.launch()
@@ -29,10 +30,10 @@ final class Galeria: XCTestCase {
         sleep(7); foto("2-galeria"); arvore("2-galeria")
         let fs = app.images.matching(NSPredicate(format: "identifier == 'PXGGridLayout-Info' OR label BEGINSWITH 'Photo,' OR label BEGINSWITH 'Video,' OR label BEGINSWITH 'Foto,' OR label BEGINSWITH 'Vídeo,'"))
         let n = fs.count
-        for i in 0..<min(3, n) { let f = fs.element(boundBy: i); if f.isHittable { f.tap() } else { f.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }; usleep(700_000) }
+        for i in 0..<min(self.lado == "b" ? 9 : 3, n) { let f = fs.element(boundBy: i); if f.isHittable { f.tap() } else { f.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }; usleep(700_000) }
         foto("3-escolhidas")
         guard let ok = acha(["Add", "Adicionar", "Concluído", "Done", "OK"], 8) else { arvore("3-escolhidas"); return XCTFail("adicionar, \(n) mídias") }
-        ok.tap(); sleep(6); foto("4-logo"); sleep(20); foto("5-depois"); arvore("5-depois"); sleep(10); foto("6-fim")
+        ok.tap(); sleep(3); foto("4-logo"); sleep(20); foto("5-depois"); arvore("5-depois"); sleep(10); foto("6-fim")
     }
 
     func testA() { escolhe("a") }

@@ -51,8 +51,8 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
         abrir()
     }
 
-    private func abrir() {
-        web.load(URLRequest(url: URL(string: "\(Self.scheme)://\(Self.host)/index.html")!))
+    private func abrir(volta: Bool = false) {
+        web.load(URLRequest(url: URL(string: "\(Self.scheme)://\(Self.host)/index.html\(volta ? "?volta=1" : "")")!))
     }
 
     static var versao: String {
@@ -98,6 +98,13 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
             a.popoverPresentationController?.permittedArrowDirections = []
             present(a, animated: true)
             replyHandler(true, nil)
+        case "texto":
+            let a = UIActivityViewController(activityItems: [m["t"] as? String ?? ""], applicationActivities: nil)
+            a.popoverPresentationController?.sourceView = view
+            a.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
+            a.popoverPresentationController?.permittedArrowDirections = []
+            present(a, animated: true)
+            replyHandler(true, nil)
         case "toque":
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             replyHandler(true, nil)
@@ -131,7 +138,7 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
     // se o sistema fechar a página por falta de memória, ela volta com os projetos salvos
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         UIApplication.shared.isIdleTimerDisabled = false
-        abrir()
+        abrir(volta: true)
     }
 }
 
