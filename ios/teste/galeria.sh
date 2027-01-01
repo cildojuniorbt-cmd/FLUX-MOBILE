@@ -1,0 +1,9 @@
+#!/bin/bash
+# Teste da galeria: $1 pasta de resultado, $2 nome do botão do app (opções separadas por |).
+set -e; D="$(cd "$(dirname "$0")" && pwd)"; OUT="$1"; mkdir -p "$OUT/a" "$OUT/b"
+U=$(xcrun simctl list devices available | grep -E "^ +iPhone 17 \(" | head -1 | grep -oE '[0-9A-F-]{36}')
+cp "$D/galeria.js" "$OUT/a/teste.js"; { echo 'self.FLUX_LADO_B=1;'; cat "$D/galeria.js"; } > "$OUT/b/teste.js"
+xcrun simctl boot "$U" 2>/dev/null || true; xcrun simctl bootstatus "$U" >/dev/null; xcrun simctl addmedia "$U" "$D"/galeria/*
+cd "$D/.."; set +e
+TEST_RUNNER_FLUX_PASTA="$OUT" TEST_RUNNER_FLUX_BOTAO="$2" xcodebuild -project NWDFlux.xcodeproj -scheme TesteUI -configuration Debug -destination "id=$U" -derivedDataPath "$OUT/../dd" CODE_SIGN_IDENTITY=- test > "$OUT/../ui.log" 2>&1; R=$?
+grep -E "error:|Test Case.*(passed|failed)|XCTFail" "$OUT/../ui.log" | sort -u | head -20 | tee "$OUT/ui.txt"; for l in a b; do echo "== $l"; cat "$OUT/$l/notas.txt"; done; rm -f "$OUT"/*/teste.js; exit $R

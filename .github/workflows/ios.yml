@@ -72,8 +72,12 @@ jobs:
           bash teste/roda.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/NWDFlux.app" "$RUNNER_TEMP/teste"
           bash teste/roda.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/NWDFlux.app" "$RUNNER_TEMP/teste/ipad" "iPad Pro 11-inch.*"
 
+      - name: Testar a galeria
+        if: contains(github.event.head_commit.message, '[galeria]')
+        run: bash teste/galeria.sh "$RUNNER_TEMP/teste" "Vídeo automático|FLUX Beat"
+
       - name: Guardar o resultado do teste (ramo teste-resultado)
-        if: always() && contains(github.event.head_commit.message, '[teste]')
+        if: always() && (contains(github.event.head_commit.message, '[teste]') || contains(github.event.head_commit.message, '[galeria]'))
         working-directory: ${{ runner.temp }}
         run: |
           [ -d teste ] || exit 0

@@ -56,7 +56,24 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+  TesteUI:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [TesteUI]
+    dependencies:
+      - target: NWDFlux
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nexusworksdigital.flux.testeui
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: NWDFlux
 schemes:
+  TesteUI:
+    build:
+      targets:
+        TesteUI: [test]
+    test:
+      targets: [TesteUI]
   NWDFlux:
     build:
       targets:

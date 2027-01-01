@@ -138,7 +138,12 @@ final class WebViewController: UIViewController, WKUIDelegate, WKNavigationDeleg
 /// Serve os arquivos do editor em app://localhost/, com leitura por partes
 /// (Range), que o tocador de som do iPhone exige.
 final class LocalFiles: NSObject, WKURLSchemeHandler {
-    static let documentos = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    static let documentos: URL = {
+        #if DEBUG
+        if let p = ProcessInfo.processInfo.environment["FLUX_PASTA"] { return URL(fileURLWithPath: p) }
+        #endif
+        return FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    }()
     private let raiz = Bundle.main.resourceURL!.appendingPathComponent("www").standardizedFileURL
 
     private func arquivo(_ url: URL) -> URL? {
